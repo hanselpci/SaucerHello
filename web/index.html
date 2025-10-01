@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Two Numbers</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        input { width: 60px; }
+        #result { margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Add Two Numbers</h2>
+    <input id="num1" type="number" value="0"> +
+    <input id="num2" type="number" value="0">
+    <button onclick="addNumbers()">Add</button>
+    <div id="result"></div>
+    <script>
+        function addNumbers() {
+            const n1 = parseFloat(document.getElementById('num1').value);
+            const n2 = parseFloat(document.getElementById('num2').value);
+            // Send to C++ via Saucer bridge
+            window.saucer.call('add', { a: n1, b: n2 }).then(result => {
+                document.getElementById('result').innerText = "Result: " + result;
+            });
+        }
+    </script>
+</body>
+</html>
