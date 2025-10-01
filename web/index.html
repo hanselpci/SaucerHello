@@ -15,13 +15,13 @@
     <button onclick="addNumbers()">Add</button>
     <div id="result"></div>
     <script>
-        function addNumbers() {
+        async function addNumbers() {
             const n1 = parseFloat(document.getElementById('num1').value);
             const n2 = parseFloat(document.getElementById('num2').value);
             // Send to C++ via Saucer bridge
-            window.saucer.call('add', { a: n1, b: n2 }).then(result => {
-                document.getElementById('result').innerText = "Result: " + result;
-            });
+
+            let result = await window.saucer.exposed.add(n1, n2);
+            document.getElementById('result').innerText = "Result: " + result;
         }
     </script>
 </body>

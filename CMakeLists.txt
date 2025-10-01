@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.21)
 project(SaucerDemo LANGUAGES CXX VERSION 1.0.0)
 
+set(NO_CONSOLE ON CACHE BOOL "Disable console window on Windows")
+
 # --------------------------------------------------------------------------------------------------------
 # Create executable
 # --------------------------------------------------------------------------------------------------------
@@ -11,6 +13,11 @@ target_sources(${PROJECT_NAME} PRIVATE "src/main.cpp")
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_23)
 set_target_properties(${PROJECT_NAME} PROPERTIES CXX_STANDARD 23 CXX_EXTENSIONS OFF CXX_STANDARD_REQUIRED ON)
 
+if (NO_CONSOLE AND WIN32)   # no console window for release build
+    set_target_properties(${PROJECT_NAME} PROPERTIES
+        LINK_FLAGS_RELEASE "/SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup"
+    )
+endif()
 # --------------------------------------------------------------------------------------------------------
 # Link libraries
 # --------------------------------------------------------------------------------------------------------
@@ -48,9 +55,6 @@ target_link_libraries(${PROJECT_NAME} PRIVATE coco.lib saucer.lib)
 # --------------------------------------------------------------------------------------------------------
 # Remove console window on Windows
 if (WIN32)
-    Set_Target_Properties(${PROJECT_NAME} PROPERTIES
-        LINK_FLAGS_RELEASE "/SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup"
-    )
     target_link_libraries(${PROJECT_NAME} PRIVATE gdiplus.lib WindowsApp.lib WinInet.lib shlwapi.lib WebView2LoaderStatic.lib)
 endif()
 
